@@ -1,4 +1,3 @@
-# Methodist::Interactor
 Interactor encapsulate your business logic. Interactor - simple object with 
 only one goal. 
 

@@ -1,4 +1,3 @@
-# Methodist::Observer
 Observer - kind of centralized after hook. With observer you can know that some method in your 
 application was calling explicit indication from the method itself. 
 Observer can be useful for various notifications, counters and etc.

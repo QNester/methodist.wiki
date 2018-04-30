@@ -25,22 +25,32 @@ Let's define methods:
 class CounterService < Methodist::Service
   client Redis.new(host: "localhost", port: 6380, db: 15) # Pass redis instance here
   
-  def increment(counter_name, increment_value = 1)
-    current_value = fetch(counter_name) || 0
-    new_value = current_value + increment_value
+  attr_reader :counter_name
+
+  def initialize(counter_name)
+    @counter_name = counter_name
+  end
+  
+  def increment
+    current_value = fetch(counter_name)
+    new_value = current_value + 1
     redis.set(counter_name, new_value)
   end
 
-  def fetch(counter_name)
-    redis.get(counter_name)
+  def fetch
+    redis.get(counter_name) || 0
   end
 
-  def clear(counter_name)
+  def clear
     redis.del(counter_name)
   end
 end
 ```
 
 Now we can use our service to count page views:
-```rubycounter_service = CounterService.new
+```ruby
+page_view_counter = CounterService.new(:page_view)
+page_view_counter.increment
+page_view_counter.fetch #> 1
+```
 

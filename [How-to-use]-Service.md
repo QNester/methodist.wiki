@@ -52,5 +52,9 @@ Now we can use our service to count page views:
 page_view_counter = CounterService.new(:page_view)
 page_view_counter.increment
 page_view_counter.fetch #> 1
+page_view_counter.increment
+page_view_counter.fetch #> 2
+page_view_counter.clear
+page_view_counter.fetch #> 0
 ```
 

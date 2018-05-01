@@ -80,6 +80,6 @@ If you want to customize the value returned in case of validation failure, redef
 
 To create your own validation method, use one of these approaches:
 
-redefine a #validate method;
-define #your_custom_method and use it like that step :your_custom_method instead of step :validate.
+1. redefine a #validate method;
+2. define #your_custom_method and use it like that step :your_custom_method instead of step :validate.
 About dry-validation schemas here.

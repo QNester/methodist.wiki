@@ -1,6 +1,6 @@
 Service is a class with collection of methods. It can be useful when using internal services.
 
-## Example of usage
+### How does it work?
 Often we need use some counters. It can be any limits, counters of views and so much more. Let's try to create service for it.
 
 Run `rails g service counter`

@@ -50,7 +50,7 @@ class SqlBuilder < Methodist::Builder
  def 
 end
 ```
-In _#field_ method we define attribute of field. You can see all builder attributes with `instance_of_builder.attributes`. Second argument in _#field_ - proc with validation. When procs results will returns true for all attributes then __#valid?__ will returns true.
+In _#field_ method we define attribute of field. You can see all builder attributes with `instance_of_builder.attributes`. Second argument in _#field_ - proc with validation. When procs for all attriubutes will returns true then __#valid?__ will returns true.
 
 Now we can use our builder:
 ```ruby

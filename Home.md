@@ -5,8 +5,8 @@
 Methodist - gem for Ruby on Rails was created for stop chaos in your buisness logic.
 This gem add to your rails application generators for some patterns:
 
-- [__Interactor__](https://github.com/QNester/methodist/wiki/%5BHow-to-use%5D-Interactor): class for doing some complex job.
-- [__Observer__](https://github.com/QNester/methodist/wiki/%5BHow-to-use%5D-Observer): notification one part of application about changes in another part of application
-- [__Builder__](https://github.com/QNester/methodist/wiki/%5BHow-to-use%5D-Builder): build data for later convenient use
-- [__Service__](https://github.com/QNester/methodist/wiki/%5BHow-to-use%5D-Service): class with methods collections (it will be pleasure in work with
+- [__Interactor__](https://github.com/QNester/methodist/wiki/Interactor): class for doing some complex job.
+- [__Observer__](https://github.com/QNester/methodist/wiki/Observer): notification one part of application about changes in another part of application
+- [__Builder__](https://github.com/QNester/methodist/wiki/Builder): build data for later convenient use
+- [__Service__](https://github.com/QNester/methodist/wiki/Service): class with methods collections (it will be pleasure in work with
 internal services).

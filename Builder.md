@@ -1,4 +1,4 @@
-Builder can be useful if you want to collect and use some data. 
+Builder can be useful if you want to collect and use some complex data. 
 
 ### How does it work?
 

@@ -1,6 +1,6 @@
 Builder can be useful if you want to collect and use some data. 
 
-Example:
+### How does it work?
 
 Let's imagine that we don't use any ORM in project and want to use pure SQL queries to control all processes. 
 We can use builder for it (DONT USE THIS CODE IN PRODUCTION! THIS IS JUST EXAMPLE TO UNDERSTAND HOW YOU CAN USE BUILDER).

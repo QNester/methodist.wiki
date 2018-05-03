@@ -34,15 +34,15 @@ class CounterService < Methodist::Service
   def increment
     current_value = fetch(counter_name)
     new_value = current_value + 1
-    redis.set(counter_name, new_value)
+    client.set(counter_name, new_value)
   end
 
   def fetch
-    redis.get(counter_name) || 0
+    client.get(counter_name) || 0
   end
 
   def clear
-    redis.del(counter_name)
+    client.del(counter_name)
   end
 end
 ```

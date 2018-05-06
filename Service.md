@@ -32,7 +32,7 @@ class CounterService < Methodist::Service
   end
   
   def increment
-    current_value = fetch(counter_name)
+    current_value = fetch
     new_value = current_value + 1
     client.set(counter_name, new_value)
   end

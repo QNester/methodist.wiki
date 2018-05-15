@@ -1,29 +1,32 @@
 Service is a class with collection of methods. It can be useful when using internal services.
 
 ### How does it work?
-Often we need use some counters. It can be any limits, counters of views and so much more. Let's try to create service for it.
+Often we need to use some counters. It can be any limiters, counters of views and so much more. Let's try to create a service for it.
 
 Run `rails g service counter`
 It will create new file: 'app/services/counter_service.rb'. 
 
-Redis is good place to store counters. Let's define our client for service:
+Redis is a good place for storing counters. Let's define our client for the service:
 
 ```ruby
 # app/services/counter_service.rb
 class CounterService < Methodist::Service
-  client Redis.new(host: "localhost", port: 6380, db: 15) # Pass redis instance here
+  client Redis.new(host: "localhost", port: 6380, db: 15) # Pass a redis instance here
   # Other code here.
 end
 ```
 
-Next we should define methods what can be necessary for our counters. We need _increment_ our counter, we need _fetch_ current value, and we need _clear_ counter. 
+Next we should define some methods which can be necessary for our counters. Let's implement three methods:
+* _increment_
+* _fetch_
+* _clear_ 
 
-Let's define methods:
+Define methods:
 
 ```ruby
 # app/services/counter_service.rb
 class CounterService < Methodist::Service
-  client Redis.new(host: "localhost", port: 6380, db: 15) # Pass redis instance here
+  client Redis.new(host: "localhost", port: 6380, db: 15) # Pass a redis instance here
   
   attr_reader :counter_name
 

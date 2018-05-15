@@ -1,17 +1,18 @@
-Builder can be useful if you want to collect and use some complex data. 
+Builder can be useful when you want to collect and use some complex data. 
 
 ### How does it work?
 
-Let's imagine that we don't use any ORM in project and want to use pure SQL queries to control all processes. 
-We can use builder for it (DONT USE THIS CODE IN PRODUCTION! THIS IS JUST EXAMPLE TO UNDERSTAND HOW YOU CAN USE BUILDER).
+Let's imagine we don't use any ORM in a project and want to use pure SQL queries to control all processes. 
+For this we can use a builder (DONT USE THIS CODE IN PRODUCTION! THIS IS JUST EXAMPLE TO UNDERSTAND HOW YOU CAN USE BUILDER).
 
-First, create new builder:
+First, create a new builder:
 
 `rails g builder sql`
 
 It will create _app/builders/sql_builder.rb_ file.
 
-Let's imagine that we need only two operations with database: select and insert. We will not to update or delete data. Next write some code:
+Let's imagine we need only two operations with database: select and insert. We will not update or delete data. Here is the code:
+
 ```ruby
 # app/builders/sql_builder.rb
 class SqlBuilder < Methodist::Builder
@@ -26,7 +27,7 @@ class SqlBuilder < Methodist::Builder
   field :limit
 
   def result_query
-    raise 'Invalid data in builder' unless valid?
+    raise 'Invalid data in the builder' unless valid?
     send("#{operation.downcase}_query")
   end
 
@@ -50,7 +51,7 @@ class SqlBuilder < Methodist::Builder
  def 
 end
 ```
-In _#field_ method we define attribute of field. You can see all builder attributes with `instance_of_builder.attributes`. Second argument in _#field_ - proc with validation. When procs for all attriubutes will returns true then __#valid?__ will returns true.
+In the _#field_ method we define the field attribute. You can list all builder attributes with `instance_of_builder.attributes`. The second argument in the _#field_ is a proc with validation. When procs return true for all attriubutes then __#valid?__ also returns true.
 
 Now we can use our builder:
 ```ruby

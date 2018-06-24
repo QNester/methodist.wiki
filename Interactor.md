@@ -51,7 +51,7 @@ Now you can use our first interactor:
 ```ruby
 Hello::World.new.call(name: 'QNester')
 #> Hello, QNester
-#> Success(nil)
+#> Success({ name: 'QNester' })
 ```
 
 You can check the interactor execution result:
